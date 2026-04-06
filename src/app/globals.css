@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink-950: #07111b;
+  --ink-900: #0d1826;
+  --ink-800: #122130;
+  --mist-100: #dfe7e5;
+  --mist-200: #b8c7c4;
+  --teal-400: #5de2bf;
+  --teal-500: #2cb89a;
+  --copper-400: #ef9f67;
+  --copper-500: #d17644;
+  --acid-300: #d3ff98;
+  --acid-400: #c4ff6e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-mist-100: var(--mist-100);
+  --color-mist-200: var(--mist-200);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-copper-400: var(--copper-400);
+  --color-copper-500: var(--copper-500);
+  --color-acid-300: var(--acid-300);
+  --color-acid-400: var(--acid-400);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background:
+    radial-gradient(circle at top, rgba(93, 226, 191, 0.15), transparent 30%),
+    radial-gradient(circle at 20% 20%, rgba(239, 159, 103, 0.15), transparent 22%),
+    linear-gradient(180deg, #07111b 0%, #04070d 100%);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  color: var(--mist-100);
+  font-family: var(--font-body), sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(93, 226, 191, 0.12), transparent 34%),
+    radial-gradient(circle at 15% 15%, rgba(239, 159, 103, 0.12), transparent 20%),
+    linear-gradient(180deg, #07111b 0%, #04070d 100%);
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black 18%, transparent 82%);
+}
+
+* {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(196, 255, 110, 0.24);
+  color: white;
+}
+
+.surface-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    rgba(7, 17, 27, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 30px 80px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  color: rgba(223, 231, 229, 0.58);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-display), sans-serif;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--acid-300), var(--teal-400), var(--copper-400));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.ambient-ring {
+  position: absolute;
+  inset: auto;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  filter: blur(0.2px);
+}
+
+.data-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

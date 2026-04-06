@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Backlink Generator
 
-## Getting Started
+Backlink Generator is a Next.js App Router SaaS scaffold for SEO agencies. It is designed around white-hat backlink prospecting, outreach execution, client workspaces, and a visually distinctive editorial-tech landing page.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js 16 App Router
+- TypeScript + Tailwind CSS v4
+- Motion + React Three Fiber for premium motion and 3D
+- Supabase Auth/Postgres architecture hooks
+- Drizzle schema and SQL migration scaffold
+- Stripe, Nylas, Hunter, DataForSEO provider adapters
+- Automated smoke tests with optional Vitest scaffolding
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `.env.example` to `.env.local`.
+2. Add the keys you want to wire up now. The app runs in demo mode if provider keys are missing.
+3. Install dependencies with `npm install`.
+4. Start the app with `npm run dev`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Live Mode
 
-## Learn More
+- Set `NEXT_PUBLIC_ENABLE_DEMO_MODE=false` to switch the product into live mode.
+- Supabase auth/session refresh is handled through `proxy.ts`.
+- The first authenticated user can create a workspace through `/app/onboarding`.
+- Stripe checkout buttons on `/app/billing` require the three `STRIPE_*_PRICE_ID` env vars.
+- Nylas inbox connection uses `/api/nylas/callback`.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run dev` starts the local app
+- `npm run build` builds for production
+- `npm run lint` runs ESLint
+- `npm run typecheck` runs TypeScript checks
+- `npm run test` runs the smoke test suite
+- `npm run deploy:check` validates the current environment for demo or live deployment
+- `npm run db:generate` generates Drizzle SQL
+- `npm run db:push` pushes schema changes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+The scaffold is optimized for Vercel deployment with Supabase and Stripe. Before going live:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Set all `NEXT_PUBLIC_*` and provider secrets in Vercel project settings
+- Create the Supabase schema from `supabase/migrations/0001_initial.sql`
+- Point Stripe and Nylas webhooks at the exposed route handlers
+- Verify `NEXT_PUBLIC_APP_URL` matches the production domain
+- Turn off demo mode with `NEXT_PUBLIC_ENABLE_DEMO_MODE=false`
+- Follow the full runbook in [docs/vercel-deployment.md](C:\Users\amanm\OneDrive\Desktop\setup\docs\vercel-deployment.md)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- The current implementation includes a real product shell, seeded workspace data, provider contracts, webhook placeholders, and deploy-ready structure.
+- External providers gracefully fall back to demo-mode responses until credentials are configured.

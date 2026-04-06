@@ -1,0 +1,313 @@
+import type {
+  ActivityEvent,
+  Campaign,
+  Contact,
+  InboxConnection,
+  Metric,
+  Prospect,
+  WorkspaceSummary,
+} from "@/types/app";
+import { pricingTiers } from "@/lib/site";
+import { scoreProspect } from "@/lib/data/scoring";
+
+const baseProspects = [
+  {
+    id: "prospect-1",
+    domain: "growthmemo.com",
+    sourceUrl: "https://growthmemo.com/resources/seo-tools",
+    linkType: "resource_page" as const,
+    authorityScore: 82,
+    trafficScore: 74,
+    topicalFitScore: 91,
+    contactabilityScore: 78,
+    difficultyScore: 42,
+    status: "qualified" as const,
+    assignedCampaignId: "campaign-1",
+    decisionMaker: "Mira Patterson",
+    role: "Editor",
+    lastTouch: "2h ago",
+    notes: "Editorial roundup accepts product submissions tied to measurable case studies.",
+  },
+  {
+    id: "prospect-2",
+    domain: "operatornotes.io",
+    sourceUrl: "https://operatornotes.io/link-building-playbooks",
+    linkType: "guest_post" as const,
+    authorityScore: 76,
+    trafficScore: 69,
+    topicalFitScore: 88,
+    contactabilityScore: 72,
+    difficultyScore: 51,
+    status: "in_progress" as const,
+    assignedCampaignId: "campaign-1",
+    decisionMaker: "Andre Kim",
+    role: "Content Lead",
+    lastTouch: "5h ago",
+    notes: "Strong thematic fit for B2B growth content. Needs stronger angle around outreach efficiency.",
+  },
+  {
+    id: "prospect-3",
+    domain: "searchdeck.co",
+    sourceUrl: "https://searchdeck.co/advanced-seo-resources",
+    linkType: "digital_pr" as const,
+    authorityScore: 89,
+    trafficScore: 84,
+    topicalFitScore: 80,
+    contactabilityScore: 64,
+    difficultyScore: 61,
+    status: "new" as const,
+    assignedCampaignId: null,
+    decisionMaker: "Leah Simmons",
+    role: "Managing Editor",
+    lastTouch: "Never",
+    notes: "High-authority coverage target for data-backed thought leadership assets.",
+  },
+  {
+    id: "prospect-4",
+    domain: "stackedlinks.net",
+    sourceUrl: "https://stackedlinks.net/broken-saas-links",
+    linkType: "broken_link" as const,
+    authorityScore: 71,
+    trafficScore: 63,
+    topicalFitScore: 83,
+    contactabilityScore: 86,
+    difficultyScore: 31,
+    status: "queued" as const,
+    assignedCampaignId: "campaign-2",
+    decisionMaker: "Jonah Blair",
+    role: "Site Owner",
+    lastTouch: "1d ago",
+    notes: "Broken competitor citation can be replaced with client comparison page.",
+  },
+  {
+    id: "prospect-5",
+    domain: "founderstacks.com",
+    sourceUrl: "https://founderstacks.com/saas-growth-libraries",
+    linkType: "resource_page" as const,
+    authorityScore: 68,
+    trafficScore: 59,
+    topicalFitScore: 79,
+    contactabilityScore: 90,
+    difficultyScore: 35,
+    status: "won" as const,
+    assignedCampaignId: "campaign-2",
+    decisionMaker: "Hina Patel",
+    role: "Partnerships",
+    lastTouch: "3d ago",
+    notes: "Client won placement after supplying stats deck and founder commentary.",
+  },
+  {
+    id: "prospect-6",
+    domain: "pipelineweekly.co",
+    sourceUrl: "https://pipelineweekly.co/outreach-benchmarks",
+    linkType: "guest_post" as const,
+    authorityScore: 73,
+    trafficScore: 66,
+    topicalFitScore: 77,
+    contactabilityScore: 68,
+    difficultyScore: 47,
+    status: "paused" as const,
+    assignedCampaignId: "campaign-3",
+    decisionMaker: "Sam Ortega",
+    role: "Newsletter Editor",
+    lastTouch: "6d ago",
+    notes: "Paused after reply asked for revised angle focused on agency case studies.",
+  },
+];
+
+export const workspaceSummary: WorkspaceSummary = {
+  agency: "Northstar Growth",
+  workspace: "Lighthouse SEO",
+  domain: "lighthouseseo.io",
+  competitors: ["ahrefs.com", "semrush.com", "surferseo.com"],
+  targetPages: ["/backlink-strategy", "/link-building-outsourcing", "/seo-roi-calculator"],
+  goals: ["Acquire 15 links / month", "Raise non-brand pipeline traffic", "Improve category authority"],
+};
+
+export const prospects: Prospect[] = baseProspects.map((prospect) => ({
+  ...prospect,
+  overallScore: scoreProspect(prospect),
+}));
+
+export const contacts: Contact[] = [
+  {
+    id: "contact-1",
+    name: "Mira Patterson",
+    role: "Editor",
+    email: "mira@growthmemo.com",
+    confidence: 94,
+    sourceDomain: "growthmemo.com",
+  },
+  {
+    id: "contact-2",
+    name: "Andre Kim",
+    role: "Content Lead",
+    email: "andre@operatornotes.io",
+    confidence: 88,
+    sourceDomain: "operatornotes.io",
+  },
+  {
+    id: "contact-3",
+    name: "Jonah Blair",
+    role: "Site Owner",
+    email: "jonah@stackedlinks.net",
+    confidence: 92,
+    sourceDomain: "stackedlinks.net",
+  },
+  {
+    id: "contact-4",
+    name: "Leah Simmons",
+    role: "Managing Editor",
+    email: "leah@searchdeck.co",
+    confidence: 81,
+    sourceDomain: "searchdeck.co",
+  },
+];
+
+export const campaigns: Campaign[] = [
+  {
+    id: "campaign-1",
+    name: "Link Velocity Sprint",
+    status: "active",
+    targetCount: 45,
+    sentCount: 19,
+    replyRate: 22,
+    positiveRate: 8,
+    steps: [
+      {
+        id: "step-1",
+        dayOffset: 0,
+        subject: "Fresh benchmark data for your outreach roundup",
+        preview: "Anchor on a benchmark asset and lead with the strongest quantitative angle.",
+      },
+      {
+        id: "step-2",
+        dayOffset: 4,
+        subject: "Quick follow-up with the short data summary",
+        preview: "Reduce the ask and highlight the exact section where the link fits.",
+      },
+    ],
+  },
+  {
+    id: "campaign-2",
+    name: "Broken Link Capture",
+    status: "active",
+    targetCount: 30,
+    sentCount: 14,
+    replyRate: 31,
+    positiveRate: 12,
+    steps: [
+      {
+        id: "step-3",
+        dayOffset: 0,
+        subject: "Found a dead reference on your tools page",
+        preview: "Point to the exact broken URL and offer the replacement page immediately.",
+      },
+      {
+        id: "step-4",
+        dayOffset: 3,
+        subject: "Replacement resource if you are updating this week",
+        preview: "Keep the follow-up concise and operational.",
+      },
+    ],
+  },
+  {
+    id: "campaign-3",
+    name: "Editorial Partnerships",
+    status: "paused",
+    targetCount: 22,
+    sentCount: 7,
+    replyRate: 18,
+    positiveRate: 4,
+    steps: [
+      {
+        id: "step-5",
+        dayOffset: 0,
+        subject: "Would this original dataset fit your next editorial feature?",
+        preview: "Use custom data packaging and a byline-ready angle.",
+      },
+    ],
+  },
+];
+
+export const inboxConnections: InboxConnection[] = [
+  {
+    id: "inbox-1",
+    label: "sam@northstargrowth.com",
+    provider: "google",
+    warmupState: "healthy",
+    dailyCap: 35,
+    sentToday: 14,
+  },
+  {
+    id: "inbox-2",
+    label: "ops@northstargrowth.com",
+    provider: "microsoft",
+    warmupState: "warming",
+    dailyCap: 20,
+    sentToday: 9,
+  },
+];
+
+export const workspaceMetrics: Metric[] = [
+  {
+    label: "Qualified Prospects",
+    value: "1,284",
+    delta: "+18.6%",
+    trend: "up",
+    hint: "Strong overlap between competitor links and client commercial pages.",
+  },
+  {
+    label: "Reply Rate",
+    value: "24.1%",
+    delta: "+4.8%",
+    trend: "up",
+    hint: "Positive change after swapping generic pitches for page-level positioning.",
+  },
+  {
+    label: "Links Won",
+    value: "37",
+    delta: "+9 this month",
+    trend: "up",
+    hint: "Win rate improves most on resource pages and broken link recovery plays.",
+  },
+  {
+    label: "Pipeline Influence",
+    value: "$84k",
+    delta: "Steady",
+    trend: "steady",
+    hint: "Attributed to pages promoted through outreach campaigns and supporting content hubs.",
+  },
+];
+
+export const activityFeed: ActivityEvent[] = [
+  {
+    id: "activity-1",
+    title: "Reply synced from growthmemo.com",
+    timestamp: "7 minutes ago",
+    detail: "Sequence auto-paused and task moved to manual review.",
+  },
+  {
+    id: "activity-2",
+    title: "26 new prospects scored",
+    timestamp: "51 minutes ago",
+    detail: "Competitor import completed for lighthouse-analytics cluster.",
+  },
+  {
+    id: "activity-3",
+    title: "Workspace trial upgraded to Growth",
+    timestamp: "2 hours ago",
+    detail: "Billing seat cap raised from 2 to 8 connected inboxes.",
+  },
+];
+
+export const demoData = {
+  workspaceSummary,
+  prospects,
+  contacts,
+  campaigns,
+  inboxConnections,
+  workspaceMetrics,
+  activityFeed,
+  pricingTiers,
+};
